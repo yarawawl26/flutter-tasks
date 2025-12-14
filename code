@@ -1,0 +1,154 @@
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: MainPage(),
+    );
+  }
+}
+
+class MainPage extends StatefulWidget {
+  @override
+  State<MainPage> createState() => _MainPageState();
+}
+
+class _MainPageState extends State<MainPage> {
+  int index = 0;
+
+  final pages = [
+    HomePage(),
+    LoginPage(),
+    ProfilePage(),
+  ];
+
+  final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      key: scaffoldKey,
+      drawer: Container(
+        width: MediaQuery.of(context).size.width * 0.75,
+        child: ClipRRect(
+          borderRadius: BorderRadius.only(
+            topRight: Radius.circular(40),
+            bottomRight: Radius.circular(40),
+          ),
+          child: Drawer(
+            backgroundColor: Color(0xFFD8C8EA),
+            child: ListView(
+              padding: EdgeInsets.only(top: 60, left: 20),
+              children: [
+                Icon(Icons.favorite, size: 28),
+                SizedBox(height: 40),
+                ListTile(
+                  leading: Icon(Icons.home),
+                  title: Text("HOME"),
+                  onTap: () {
+                    setState(() => index = 0);
+                    Navigator.pop(context);
+                  },
+                ),
+                ListTile(
+                  leading: Icon(Icons.login),
+                  title: Text("LOGIN"),
+                  onTap: () {
+                    setState(() => index = 1);
+                    Navigator.pop(context);
+                  },
+                ),
+                ListTile(
+                  leading: Icon(Icons.person),
+                  title: Text("PROFILE"),
+                  onTap: () {
+                    setState(() => index = 2);
+                    Navigator.pop(context);
+                  },
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+      body: Container(
+        width: double.infinity,
+        height: double.infinity,
+        color: Color(0xFF3A0A4E),
+        child: Column(
+          children: [
+            SizedBox(height: 40),
+            Align(
+              alignment: Alignment.topLeft,
+              child: GestureDetector(
+                onTap: () => scaffoldKey.currentState?.openDrawer(),
+                child: Padding(
+                  padding: EdgeInsets.only(left: 20),
+                  child: Icon(Icons.star, color: Colors.pinkAccent, size: 32),
+                ),
+              ),
+            ),
+            Expanded(
+              child: Container(
+                decoration: BoxDecoration(
+                  color: Color(0xFFD8C8EA),
+                  borderRadius: BorderRadius.only(
+                    topLeft: Radius.circular(0),
+                    topRight: Radius.circular(40),
+                    bottomLeft: Radius.circular(0),
+                    bottomRight: Radius.circular(40),
+                  ),
+                ),
+                child: pages[index],
+              ),
+            ),
+          ],
+        ),
+      ),
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: index,
+        onTap: (value) => setState(() => index = value),
+        selectedItemColor: Colors.purple,
+        unselectedItemColor: Colors.black54,
+        items: [
+          BottomNavigationBarItem(icon: Icon(Icons.home), label: "HOME"),
+          BottomNavigationBarItem(icon: Icon(Icons.login), label: "LOGIN"),
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: "Profile"),
+        ],
+      ),
+    );
+  }
+}
+
+class HomePage extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Text("Home Page", style: TextStyle(fontSize: 24)),
+    );
+  }
+}
+
+class LoginPage extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Text("Login Page", style: TextStyle(fontSize: 24)),
+    );
+  }
+}
+
+class ProfilePage extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Text("Profile Page", style: TextStyle(fontSize: 24)),
+    );
+  }
+}
